@@ -1,0 +1,366 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		FE590EFDBAADA48F23C6FADE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5F3BF073631A9FC0AFFD52CD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3C6CC468974FE90B57855FEE;
+			remoteInfo = Larkhand;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		AEACED4D7AC49FCEBC98B869 /* Larkhand.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Larkhand.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		330942FC9706104EC781AE97 /* LarkhandTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LarkhandTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EBF9EFC00D0EBA7C3FD95CAC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DFEA03F502B7BBB93882ABEA /* Larkhand.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Larkhand.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		91AB7AA84B77CCA409AF6188 /* Larkhand */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Larkhand;
+			sourceTree = "<group>";
+		};
+		88D22983AFB8C49C3AE28F15 /* LarkhandTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LarkhandTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A85F4CC6EA800CB69F36CBC4 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E4F71812CF5DEE76399099F = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0FC671C3434134EA55AA6E31 = {
+			isa = PBXGroup;
+			children = (
+				91AB7AA84B77CCA409AF6188 /* Larkhand */,
+				88D22983AFB8C49C3AE28F15 /* LarkhandTests */,
+				80F227996E1C89C380FC8297 /* Config */,
+				EA7885F8ACB7DCF25B5BF54A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		80F227996E1C89C380FC8297 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				EBF9EFC00D0EBA7C3FD95CAC /* Info.plist */,
+				DFEA03F502B7BBB93882ABEA /* Larkhand.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		EA7885F8ACB7DCF25B5BF54A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AEACED4D7AC49FCEBC98B869 /* Larkhand.app */,
+				330942FC9706104EC781AE97 /* LarkhandTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3C6CC468974FE90B57855FEE /* Larkhand */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0F16656D0066392C4D84C11;
+			buildPhases = (
+				80525E299388471EF9D5AF88 /* Sources */,
+				A85F4CC6EA800CB69F36CBC4 /* Frameworks */,
+				2D43656787F47824CC9A38D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				91AB7AA84B77CCA409AF6188 /* Larkhand */,
+			);
+			name = Larkhand;
+			packageProductDependencies = (
+			);
+			productName = Larkhand;
+			productReference = AEACED4D7AC49FCEBC98B869 /* Larkhand.app */;
+			productType = "com.apple.product-type.application";
+		};
+		ADEA23580EDC9231C6550C61 /* LarkhandTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 52808220BE7BC3C6C250A3EC;
+			buildPhases = (
+				2EF60E56767D8C9EB9A5392D /* Sources */,
+				7E4F71812CF5DEE76399099F /* Frameworks */,
+				755EC02BB6A8A6372A195AFE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B3844C4325EDEF33209363F6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				88D22983AFB8C49C3AE28F15 /* LarkhandTests */,
+			);
+			name = LarkhandTests;
+			packageProductDependencies = (
+			);
+			productName = LarkhandTests;
+			productReference = 330942FC9706104EC781AE97 /* LarkhandTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5F3BF073631A9FC0AFFD52CD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					3C6CC468974FE90B57855FEE = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					ADEA23580EDC9231C6550C61 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 3C6CC468974FE90B57855FEE;
+					};
+				};
+			};
+			buildConfigurationList = 52B5ABEACD028CBE57DDEFC2;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0FC671C3434134EA55AA6E31;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EA7885F8ACB7DCF25B5BF54A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3C6CC468974FE90B57855FEE /* Larkhand */,
+				ADEA23580EDC9231C6550C61 /* LarkhandTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2D43656787F47824CC9A38D4 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		755EC02BB6A8A6372A195AFE = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		80525E299388471EF9D5AF88 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2EF60E56767D8C9EB9A5392D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B3844C4325EDEF33209363F6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3C6CC468974FE90B57855FEE /* Larkhand */;
+			targetProxy = FE590EFDBAADA48F23C6FADE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1B22F6F5E5EE6756BD31B744 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		2C6A19246BB10A83BA92F759 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A1A2919B840F03612798FB4B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Larkhand.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.officialstatebusiness.larkhand.debug;
+				PRODUCT_NAME = Larkhand;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+			};
+			name = Debug;
+		};
+		FEE01FDA838A51B1A116EC46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Larkhand.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.officialstatebusiness.larkhand;
+				PRODUCT_NAME = Larkhand;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+			};
+			name = Release;
+		};
+		F338D1BF09E4990BB94F5959 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.officialstatebusiness.larkhand.tests;
+				PRODUCT_NAME = LarkhandTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Larkhand.app/Contents/MacOS/Larkhand";
+			};
+			name = Debug;
+		};
+		95925DD35AD5DFEB14BB41CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.officialstatebusiness.larkhand.tests;
+				PRODUCT_NAME = LarkhandTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Larkhand.app/Contents/MacOS/Larkhand";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		52B5ABEACD028CBE57DDEFC2 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B22F6F5E5EE6756BD31B744 /* Debug */,
+				2C6A19246BB10A83BA92F759 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0F16656D0066392C4D84C11 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1A2919B840F03612798FB4B /* Debug */,
+				FEE01FDA838A51B1A116EC46 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		52808220BE7BC3C6C250A3EC = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F338D1BF09E4990BB94F5959 /* Debug */,
+				95925DD35AD5DFEB14BB41CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5F3BF073631A9FC0AFFD52CD /* Project object */;
+}

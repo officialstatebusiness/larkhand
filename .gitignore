@@ -1,0 +1,6 @@
+.build/
+build/
+xcuserdata/
+*.xcresult
+*.profraw
+.DS_Store

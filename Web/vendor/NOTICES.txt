@@ -1,0 +1,8 @@
+Free parts used by Larkhand's hand, head and face tracking.
+All are licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+1. MediaPipe Tasks Vision 1.5.0 (the code that reads the hand). Copyright The MediaPipe Authors.
+2. MediaPipe Gesture Recognizer model, float16, version 1. Copyright The MediaPipe Authors.
+   Its makers say it is not for surveillance, identifying people, or decisions that matter to life and safety.
+3. MediaPipe Face Landmarker model, float16, version 1 (eye and head pointing). Copyright The MediaPipe Authors.
+4. MediaPipe Pose Landmarker lite model, float16, version 1 (body tracing). Copyright The MediaPipe Authors.

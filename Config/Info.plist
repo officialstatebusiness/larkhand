@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Larkhand</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Free and open source (MIT licence).</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Larkhand listens to your spoken commands while you hold the talk shortcut, or for the wake word “Larkhand” if you turn it on.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Larkhand watches your hand and head to move the pointer, only while camera control is on. Pictures stay on this Mac and are never saved.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Larkhand turns what you say into commands. When “Keep speech on this Mac” is on, recognition happens on this Mac only.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Larkhand asks Finder for the files you selected and asks System Events to sleep, restart or switch dark mode — only when you tell it to.</string>
+</dict>
+</plist>
