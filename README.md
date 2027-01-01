@@ -29,7 +29,13 @@ Turn on camera control to point with a finger, pinch to click or drag, and flick
 
 A Mac with Apple silicon (M1 or newer) and macOS 14 or newer. There is no Windows or Linux version, because Larkhand is built on the Mac's own speech and accessibility features. Loosely worded requests also need Apple Intelligence; everything else works without it.
 
-## Build it
+## Get it
+
+**[Download Larkhand for Mac](https://github.com/officialstatebusiness/larkhand/releases/latest/download/Larkhand.dmg)**, open it, and drag Larkhand into Applications.
+
+The app isn't registered with Apple, so your Mac shows a warning the first time. Go to System Settings > Privacy & Security and choose Open Anyway. After installing a newer version, macOS may ask for its permissions again.
+
+## Build it yourself
 
 You need Xcode, which is free from Apple.
 
