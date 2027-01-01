@@ -2,7 +2,9 @@
 
 <a href="https://github.com/officialstatebusiness/larkhand/releases/latest"><img src="art/preview.jpg" width="100%" alt="Larkhand: a blue lark singing on a gloved hand"></a>
 
-**Run your Mac with your voice, your hands or your head. Free, open, and it stays on your Mac.**
+**Run your computer with your voice, your hands or your head. Free and open, for Mac, Windows and Linux.**
+
+This page describes the Mac version first. The [Windows and Linux versions](#larkhand-for-windows-and-linux) are new and do less.
 
 A lark for the voice, a hand for the gestures. Larkhand lives in the menu bar. Hold Option and Space and talk, or turn on the wake word and say "Hey Larkhand".
 
