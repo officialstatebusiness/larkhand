@@ -1,0 +1,23 @@
+{
+"calculate": [["12 times 7", 84], ["2 plus 2 times 5", 12], ["square root of 196", 14], ["15 percent of 200", 30], ["100 divided by 8", 12.5], ["5 squared", 25], ["2 to the power of 10", 1024], ["negative 3 plus 12", 9], ["ten divided by 4", 2.5], ["the weather", null], ["plus plus", null], ["1 divided by 0", "nan"]],
+"show": [[84, "84"], [12.5, "12.5"], [1234567, "1,234,567"], [8.04672, "8.05"], [0.5, "0.5"], [1.2345e-05, "0.0000123"], [-3, "-3"]],
+"convert": [["5 miles", "kilometers", "8.05"], ["100 fahrenheit", "celsius", "37.78"], ["a cup", "milliliters", "240"], ["5 miles", "pounds", null]],
+"seconds": [["5 minutes", 300], ["an hour and a half", 5400], ["half an hour", 1800], ["90 seconds", 90], ["an hour", 3600], ["five", null], ["tea", null]],
+"spokenTime": [[90, "1 minute and 30 seconds"], [3600, "1 hour"], [3661, "1 hour and 1 minute"], [1, "1 second"], [0, "0 seconds"]],
+"keys": [["command shift t", "ctrl+shift+t"], ["return", "enter"], ["control alt right arrow", "ctrl+alt+right"], ["f5", "f5"], ["windows", "win"], ["see", "c"], ["save", null]],
+"punctuate": [["hello comma how are you question mark fine period", "hello, how are you? Fine."], ["line one new line line two", "line one\nLine two"]],
+"cleanName": [["a/b:c", "Abc"], ["taxes", "Taxes"], ["..", ""], ["con", "Con folder"], ["COM1", "COM1 folder"]],
+"address": [["example dot com", "https://example.com"], ["example", "https://example.com"], ["example.org/a b", "https://example.org/ab"], ["!!!", null], ["http://example.com", "http://example.com"], ["evil\"x.com", null], ["user@example.com", null]],
+"host": [["https://example.com:80/a?b", "example.com"]],
+"percent": [["tea & cake/é", "tea%20%26%20cake%2F%C3%A9"]],
+"program": [["setup.exe", true], ["a.EXE. ", true], ["notes.pdf", false], ["run.sh", true]],
+"risky": [["Send", true], ["Send message", true], ["Resend", false], ["Delete…", true], ["Save", false], ["Buy now", true], ["Check out", true]],
+"messaging": [["Slack", true], ["slack.exe", true], ["Notes", false]],
+"clickTarget": [["the second Edit button", "edit", 2], ["save", "save", 0], ["the last link", "link", -1], ["button", "button", 0]],
+"number": [["forty two", 42], ["two hundred and five", 205], ["half", 50], ["70 percent", 70], ["to", null], ["one thousand two hundred", 1200], ["tea", null]],
+"best": [["notes", ["Notes", "Photos"], "Notes"], ["text edit", ["TextEdit", "Notes"], "TextEdit"], ["bright pad", ["BrightPad"], "BrightPad"], ["brite pad", ["BrightPad"], "BrightPad"], ["notes", ["Photos"], null], ["maps", ["Mail"], null], ["mail", ["Music"], null]],
+"wake": [["larkhand open notes", 1], ["hey larkhand mute", 2], ["lark hand open notes", 2], ["larkand open notes", 1], ["larchand mute", 1], ["lakeland is nice", null], ["a landmark here", null], ["listen to me", null], ["left hand hurts", null]],
+"place": [["left", [0, 0, 960, 1040]], ["right", [960, 0, 960, 1040]], ["bottomRight", [960, 520, 960, 520]], ["fill", [0, 0, 1920, 1040]], ["center", [560, 220, 800, 600]]],
+"pick": [["save", 0, ["Open", "Save as", "Save"], 2], ["edit", 2, ["Edit", "Name", "Edit", "Edit"], 2], ["edit", -1, ["Edit", "Name", "Edit", "Edit"], 3], ["edit", 5, ["Edit"], null], ["save", 0, ["Open", ""], null], ["save", 0, [], null]],
+"freeName": [["Taxes", [], "Taxes"], ["Taxes", ["Taxes"], "Taxes 2"], ["Taxes", ["Taxes", "Taxes 2"], "Taxes 3"]]
+}

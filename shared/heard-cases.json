@@ -1,0 +1,17 @@
+[
+{"guesses": ["mute"], "open": true, "question": false, "expect": "run mute"},
+{"guesses": ["mute"], "open": false, "question": false, "expect": null},
+{"guesses": ["Hey Larkhand open Calculator"], "open": false, "question": false, "expect": "run open Calculator"},
+{"guesses": ["lark hand"], "open": false, "question": false, "expect": "awake"},
+{"guesses": ["my volume", "mute"], "open": true, "question": false, "expect": "run mute"},
+{"guesses": ["open cucumber", "open calculator"], "open": true, "question": false, "expect": "run open calculator"},
+{"guesses": ["purple elephants sing"], "open": true, "question": false, "expect": "run purple elephants sing"},
+{"guesses": ["the larkhand of the north"], "open": false, "question": false, "expect": null},
+{"guesses": ["yes"], "open": false, "question": true, "expect": "yes"},
+{"guesses": ["no thanks"], "open": true, "question": true, "expect": "no"},
+{"guesses": ["larkhand yes please"], "open": false, "question": true, "expect": "yes"},
+{"guesses": ["yes mute"], "open": true, "question": true, "expect": null},
+{"guesses": ["yeast", "yes"], "open": true, "question": true, "expect": null},
+{"guesses": [], "open": true, "question": false, "expect": null},
+{"guesses": ["  "], "open": true, "question": false, "expect": null}
+]

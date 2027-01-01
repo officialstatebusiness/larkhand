@@ -1,0 +1,8 @@
+[
+  {"settings": {}, "check": false, "expect": "start({reach: 0.6, face: false, extras: {clutch: false, drag: false, edges: false, mouth: false}, eyes: null, check: false})"},
+  {"settings": {"reach": 0.45, "drag": true, "raiseToStart": true, "edgeScroll": true}, "check": false, "expect": "start({reach: 0.45, face: false, extras: {clutch: true, drag: true, edges: true, mouth: false}, eyes: null, check: false})"},
+  {"settings": {"reach": 1, "mouthClick": true}, "check": false, "expect": "start({reach: 1, face: true, extras: {clutch: false, drag: false, edges: false, mouth: true}, eyes: null, check: false})"},
+  {"settings": {"headPointer": true}, "check": false, "expect": "start({reach: 0.6, face: true, extras: {clutch: false, drag: false, edges: false, mouth: false}, eyes: null, check: false})"},
+  {"settings": {"tiltScroll": true}, "check": true, "expect": "start({reach: 0.6, face: true, extras: {clutch: false, drag: false, edges: false, mouth: false}, eyes: null, check: true})"},
+  {"settings": {}, "check": true, "expect": "start({reach: 0.6, face: true, extras: {clutch: false, drag: false, edges: false, mouth: false}, eyes: null, check: true})"}
+]

@@ -4,3 +4,8 @@ xcuserdata/
 *.xcresult
 *.profraw
 .DS_Store
+bin/
+obj/
+proof/
+__pycache__/
+!linux/bin/

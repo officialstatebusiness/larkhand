@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Only for the UI Automation client, which reads and presses buttons by name. -->
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The web view's unused WPF half asks for a newer WindowsBase than the one in .NET; the .NET one is used. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+    <AssemblyName>Larkhand</AssemblyName>
+    <RootNamespace>Larkhand</RootNamespace>
+    <Product>Larkhand</Product>
+    <AssemblyTitle>Larkhand</AssemblyTitle>
+    <Copyright>Copyright (c) 2026 officialstatebusiness</Copyright>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Using Include="System.Windows.Forms.Application" Alias="Application" />
+    <Using Include="System.Windows.Forms.Clipboard" Alias="Clipboard" />
+    <Using Include="System.Drawing.Point" Alias="Point" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <None Remove="tests/**" />
+    <EmbeddedResource Remove="tests/**" />
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../shared/commands.json;../shared/words.json" Link="shared/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Web/**" Link="Web/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" GeneratePathProperty="true" />
+  </ItemGroup>
+  <!-- The download carries .NET and the web view's library, so their licence texts go with it. -->
+  <Target Name="CopyLicences" AfterTargets="Publish">
+    <ItemGroup>
+      <LicenceText Include="%(ResolvedRuntimePack.PackageDirectory)/LICENSE*;%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES*" Pack="%(ResolvedRuntimePack.Identity)" Condition="'%(ResolvedRuntimePack.FrameworkName)' != 'Microsoft.AspNetCore.App'" />
+      <LicenceText Include="$(PkgMicrosoft_Web_WebView2)/LICENSE*;$(PkgMicrosoft_Web_WebView2)/NOTICE*" Pack="Microsoft.Web.WebView2" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LicenceText)" DestinationFiles="@(LicenceText->'$(PublishDir)licences/%(Pack) %(Filename).txt')" />
+  </Target>
+</Project>

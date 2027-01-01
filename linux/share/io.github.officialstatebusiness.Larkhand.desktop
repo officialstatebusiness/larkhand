@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Larkhand
+GenericName=Voice and hand control
+Comment=Control your computer by voice, hand and head
+Exec=@COMMAND@
+Icon=larkhand
+Terminal=false
+StartupNotify=true
+Categories=Utility;Accessibility;
+Keywords=voice;speech;hand;head;pointer;
+Actions=Listen;Off;
+
+[Desktop Action Listen]
+Name=Start listening
+Exec=@COMMAND@ --listen
+
+[Desktop Action Off]
+Name=Turn everything off
+Exec=@COMMAND@ --off

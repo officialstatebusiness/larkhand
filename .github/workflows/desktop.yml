@@ -1,0 +1,157 @@
+# Builds the Windows and Linux versions, starts them for real, and keeps a picture of each and the finished downloads.
+name: Windows and Linux apps
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      LIBGL_ALWAYS_SOFTWARE: 1
+      GDK_BACKEND: x11
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install what the app needs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
+            gir1.2-atspi-2.0 at-spi2-core libx11-6 libxtst6 openbox xvfb xauth dbus-x11 imagemagick xdotool desktop-file-utils
+      - name: Test the code
+        run: |
+          for f in linux/install.sh linux/uninstall.sh linux/bin/larkhand; do sh -n "$f"; done
+          /usr/bin/python3 -m compileall -q linux/larkhand
+          /usr/bin/python3 linux/tests/run.py
+      - name: Build the download
+        run: /usr/bin/python3 linux/package.py
+      - name: Install it from the download
+        run: |
+          mkdir "$RUNNER_TEMP/get" && tar xzf build/Larkhand-linux.tar.gz -C "$RUNNER_TEMP/get"
+          "$RUNNER_TEMP/get/larkhand-linux/install.sh" | tee "$RUNNER_TEMP/said"
+          if grep -q missing "$RUNNER_TEMP/said"; then exit 1; fi
+          desktop-file-validate ~/.local/share/applications/io.github.officialstatebusiness.Larkhand.desktop
+          ~/.local/bin/larkhand --plan "open calculator then mute"
+      - name: Press, type, move a window and use the Trash for real
+        run: |
+          mkdir -p proof
+          cat > "$RUNNER_TEMP/check.sh" <<'SH'
+          openbox & sleep 1
+          timeout 200 ~/.local/bin/larkhand --check proof/linux-check.json; code=$?
+          cat proof/linux-check.json
+          exit $code
+          SH
+          timeout 240 xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- bash "$RUNNER_TEMP/check.sh"
+      - name: Open its window
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p proof
+          cat > "$RUNNER_TEMP/window.sh" <<'SH'
+          openbox & sleep 1
+          ~/.local/bin/larkhand & app=$!
+          for i in $(seq 60); do
+            win=$(xdotool search --onlyvisible --name '^Larkhand$' | head -1) && [ -n "$win" ] && break
+            kill -0 $app || exit 1
+            sleep 0.5
+          done
+          [ -n "$win" ] || { echo "no window appeared"; exit 1; }
+          sleep 4
+          import -window root proof/linux.png
+          kill -0 $app || { echo "the app ended by itself"; exit 1; }
+          # Near-zero work when idle: processor time over ten seconds, in hundredths of a second.
+          before=$(awk '{print $14+$15}' /proc/$app/stat); sleep 10; after=$(awk '{print $14+$15}' /proc/$app/stat)
+          echo "idle: $((after - before)) hundredths of a second in ten seconds"
+          colours=$(identify -format '%k' proof/linux.png)
+          echo "the picture has $colours colours"
+          kill $app
+          [ "$colours" -gt 100 ] && [ $((after - before)) -lt 20 ]
+          SH
+          timeout 120 xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- bash "$RUNNER_TEMP/window.sh"
+      - name: Remove it again
+        if: ${{ !cancelled() }}
+        run: |
+          ~/.local/lib/larkhand/uninstall.sh --purge
+          test ! -e ~/.local/bin/larkhand && test ! -e ~/.local/lib/larkhand
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-proof
+          path: proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Larkhand-linux
+          path: build/Larkhand-linux.tar.gz
+          compression-level: 0
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Keep the files as they are
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Test the code
+        working-directory: windows
+        run: dotnet run --project tests
+      - name: Build the download
+        run: |
+          dotnet publish windows\Larkhand.csproj -c Release -r win-x64 --self-contained -o build\Larkhand
+          if ($LASTEXITCODE -ne 0) { throw 'the build failed' }
+          Compress-Archive build\Larkhand build\Larkhand-Windows.zip
+      - name: Press, type, move a window and use the Recycle Bin for real
+        timeout-minutes: 6
+        run: |
+          New-Item -ItemType Directory -Force proof | Out-Null
+          Expand-Archive build\Larkhand-Windows.zip "$env:RUNNER_TEMP\app"
+          $file = "$PWD\proof\windows-check.json"
+          $p = Start-Process "$env:RUNNER_TEMP\app\Larkhand\Larkhand.exe" -PassThru -ArgumentList '--check', "`"$file`""
+          $null = $p.Handle
+          if (-not $p.WaitForExit(240000)) { $p.Kill(); throw 'still running after 4 minutes' }
+          if (Test-Path $file) { Get-Content $file }
+          if ($p.ExitCode -ne 0) { throw "ended with $($p.ExitCode)" }
+      - name: Open its window
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: |
+          New-Item -ItemType Directory -Force proof | Out-Null
+          $p = Start-Process "$env:RUNNER_TEMP\app\Larkhand\Larkhand.exe" -PassThru
+          for ($i = 0; $i -lt 60; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh(); if ($p.HasExited -or $p.MainWindowHandle -ne 0) { break } }
+          if ($p.HasExited) { throw 'the app ended by itself' }
+          if ($p.MainWindowHandle -eq 0) { throw 'no window appeared' }
+          Start-Sleep 5
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+          $g = [System.Drawing.Graphics]::FromImage($b)
+          $g.CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size)
+          $b.Save("$PWD\proof\windows.png")
+          $p.Refresh(); $before = $p.TotalProcessorTime.TotalMilliseconds
+          Start-Sleep 10
+          $p.Refresh(); $used = $p.TotalProcessorTime.TotalMilliseconds - $before
+          "window: $($p.MainWindowTitle), idle: $used ms of work in ten seconds"
+          if ($p.HasExited -or $p.MainWindowTitle -notlike '*Larkhand*') { throw "unexpected window: $($p.MainWindowTitle)" }
+          $p.Kill()
+          if ($used -gt 200) { throw 'it works too hard when idle' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-proof
+          path: proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Larkhand-Windows
+          path: build/Larkhand-Windows.zip
+          compression-level: 0

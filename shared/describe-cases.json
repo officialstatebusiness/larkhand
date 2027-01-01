@@ -1,0 +1,11 @@
+[
+{"say": "open calculator and mute", "windows": "app.open(app=calculator) → vol.mute\n1. Open an app (or a website, or a well-known folder) (app: calculator)\n2. Mute the sound", "linux": "app.open(app=calculator) → vol.mute\n1. Open an app (or a website, or a well-known folder) (app: calculator)\n2. Mute the sound"},
+{"say": "set a timer for 5 minutes then lock the screen", "windows": "timer.set(d=5 minutes) → sys.lock\n1. Start a timer (d: 5 minutes)\n2. Lock the screen", "linux": "timer.set(d=5 minutes) → sys.lock\n1. Start a timer (d: 5 minutes)\n2. Lock the screen"},
+{"say": "delete the selected files", "windows": "files.trash\n1. Move the selected files to the bin (always asks) - asks first", "linux": "files.trash\n1. Move the selected files to the bin (always asks) - asks first"},
+{"say": "shut down the computer", "windows": "sys.shutdown\n1. Shut down the computer - asks first", "linux": "sys.shutdown\n1. Shut down the computer - asks first"},
+{"say": "wibble the frobnicator", "windows": "?\nI don't know how to “wibble the frobnicator” yet.", "linux": "?\nI don't know how to “wibble the frobnicator” yet."},
+{"say": "", "windows": "nothing", "linux": "nothing"},
+{"say": "show all windows", "windows": "missionControl\n1. Show all windows", "linux": "missionControl\n1. Show all windows - not available: Each Linux desktop does this differently and there is no shared way to ask for it."},
+{"say": "define serendipity", "windows": "define(word=serendipity)\n1. Look a word up (word: serendipity) - not available: This system has no built-in dictionary. Try \"search for\" and the word.", "linux": "define(word=serendipity)\n1. Look a word up (word: serendipity) - not available: This system has no built-in dictionary. Try \"search for\" and the word."},
+{"say": "type hello world", "windows": "type.text(text=hello world)\n1. Type text where the cursor is (never into password fields) (text: hello world)", "linux": "type.text(text=hello world)\n1. Type text where the cursor is (never into password fields) (text: hello world)"}
+]
