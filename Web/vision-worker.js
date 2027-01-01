@@ -2,20 +2,23 @@
    senses.js sends one picture at a time and gets back points; no picture is kept. Ending the worker frees it all. */
 'use strict';
 var hands = null, face = null, body = null, frames = 0;
+/* Some web engines give a worker no graphics. There, tracker.js runs this same file in a hidden frame instead. */
+var inFrame = typeof document !== 'undefined';
+var reply = inFrame ? function (m) { parent.postMessage(m, '*'); } : function (m) { postMessage(m); };
 
 async function load(delegate, wantFace) {
   var lib = await import('../vendor/mediapipe/vision_bundle.mjs');
   var files = await lib.FilesetResolver.forVisionTasks('../vendor/mediapipe/wasm');
   function base(file, more) {
-    return Object.assign({ baseOptions: { modelAssetPath: '../vendor/models/' + file, delegate: delegate }, runningMode: 'VIDEO', canvas: new OffscreenCanvas(1, 1) }, more);
+    return Object.assign({ baseOptions: { modelAssetPath: '../vendor/models/' + file, delegate: delegate }, runningMode: 'VIDEO', canvas: inFrame ? document.createElement('canvas') : new OffscreenCanvas(1, 1) }, more);
   }
   hands = await lib.GestureRecognizer.createFromOptions(files, base('gesture_recognizer.task',
     { numHands: 1,       /* one: looking for a second hand that is not there costs time on every picture */ minHandDetectionConfidence: 0.4, minHandPresenceConfidence: 0.4, minTrackingConfidence: 0.4 }));
   if (wantFace) face = await lib.FaceLandmarker.createFromOptions(files, base('face_landmarker.task', { numFaces: 1 }));
-  postMessage({ type: 'ready' });
+  reply({ type: 'ready' });
   /* the body, to tell the person's own hands from anyone else's; without it all hands count */
   try { body = await lib.PoseLandmarker.createFromOptions(files, base('pose_landmarker.task', { numPoses: 1 })); }
-  catch (e) { postMessage({ type: 'note', message: 'body tracing: ' + String(e.message || e).slice(0, 160) }); }
+  catch (e) { reply({ type: 'note', message: 'body tracing: ' + String(e.message || e).slice(0, 160) }); }
 }
 
 function read(bitmap, at) {
@@ -29,11 +32,11 @@ function read(bitmap, at) {
 
 onmessage = function (e) {
   var m = e.data;
-  if (m.type === 'load') load(m.delegate, m.face).catch(function (err) { postMessage({ type: 'failed', message: String(err.message || err).slice(0, 160) }); });
+  if (m.type === 'load') load(m.delegate, m.face).catch(function (err) { reply({ type: 'failed', message: String(err.message || err).slice(0, 160) }); });
   if (m.type === 'picture') {
     var began = performance.now();
-    try { var out = read(m.bitmap, m.at); out.ms = performance.now() - began; postMessage(out); }
-    catch (err) { postMessage({ type: 'bad', message: String(err.message || err).slice(0, 160) }); }
+    try { var out = read(m.bitmap, m.at); out.ms = performance.now() - began; reply(out); }
+    catch (err) { reply({ type: 'bad', message: String(err.message || err).slice(0, 160) }); }
     finally { m.bitmap.close(); }
   }
 };

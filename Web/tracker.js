@@ -12,6 +12,23 @@ let tryout = null;                   /* a reader of its own while practising swi
 const send = m => window.webkit.messageHandlers.kv.postMessage(m);
 const fail = text => send({ error: String(text).slice(0, 160) });
 
+/* A hidden frame that answers like a worker, for web engines whose workers have no graphics (Linux). */
+const drawsOn = canvas => { try { return !!canvas.getContext('webgl2'); } catch (e) { return false; } };
+const needsFrame = !drawsOn(new OffscreenCanvas(1, 1)) && drawsOn(document.createElement('canvas'));
+function frameWorker() {
+  const frame = document.createElement('iframe'), waiting = [];
+  let open = false;
+  const hear = e => { if (e.source === frame.contentWindow && it.onmessage) it.onmessage(e); };
+  const it = { onmessage: null, onerror: null,
+    postMessage(m, move) { if (open) frame.contentWindow.postMessage(m, '*', move || []); else waiting.push([m, move]); },
+    terminate() { removeEventListener('message', hear); frame.remove(); } };
+  frame.onload = () => { open = true; waiting.splice(0).forEach(w => it.postMessage(w[0], w[1])); };
+  addEventListener('message', hear);
+  frame.hidden = true; frame.src = 'vision-frame.html';
+  document.body.append(frame);
+  return it;
+}
+
 /* cfg: {reach, face, check}. check loads the models on a blank picture and leaves the camera alone. */
 async function start(cfg, delegate) {
   const r = cfg.reach;
@@ -30,7 +47,7 @@ async function start(cfg, delegate) {
   }
   using = delegate || 'GPU';
   if (worker) worker.terminate();
-  worker = new Worker('vision-worker.js');
+  worker = needsFrame ? frameWorker() : new Worker('vision-worker.js');
   const broken = why => { worker.terminate(); if (delegate === 'CPU') fail(why); else start(cfg, 'CPU'); };
   worker.onerror = e => broken(e.message || 'tracking thread stopped');
   worker.onmessage = async e => {

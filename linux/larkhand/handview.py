@@ -12,7 +12,7 @@ from .hands import HandCore, Notches, start_script
 from .runner import Problem
 
 ORIGIN = "larkhand://app"
-POLICY = ("default-src 'none'; script-src larkhand: 'wasm-unsafe-eval'; worker-src larkhand:; connect-src larkhand:; "
+POLICY = ("default-src 'none'; script-src larkhand: 'wasm-unsafe-eval'; worker-src larkhand:; frame-src larkhand:; connect-src larkhand:; "
           "style-src 'unsafe-inline'; media-src blob: mediastream:")
 TYPES = {".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm"}
 
